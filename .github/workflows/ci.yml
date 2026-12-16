@@ -10,7 +10,11 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # board-redesing H12: self-hosted minutes are not billed, so this gate runs on
+    # nv-control when the org variable CI_RUNNER_LABELS is set. Falls back to
+    # ubuntu-latest the moment it is deleted. Never add a secret to this workflow:
+    # a secret on a self-hosted runner is readable by root on that box.
+    runs-on: ${{ vars.CI_RUNNER_LABELS && fromJSON(vars.CI_RUNNER_LABELS) || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,7 +23,11 @@ jobs:
       - run: npm test
 
   secret-scan:
-    runs-on: ubuntu-latest
+    # board-redesing H12: self-hosted minutes are not billed, so this gate runs on
+    # nv-control when the org variable CI_RUNNER_LABELS is set. Falls back to
+    # ubuntu-latest the moment it is deleted. Never add a secret to this workflow:
+    # a secret on a self-hosted runner is readable by root on that box.
+    runs-on: ${{ vars.CI_RUNNER_LABELS && fromJSON(vars.CI_RUNNER_LABELS) || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
         with:
